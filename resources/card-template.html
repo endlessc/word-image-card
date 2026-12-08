@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="{{THEME}}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{WORD}} — 一词一境</title>
+  <style>
+    :root {
+      --cycle: {{MOTION_CYCLE}}s;
+      --font-display: "American Typewriter", "Courier Prime", "Rockwell", Georgia, serif;
+      --font-serif-zh: "Zhuque Fangsong (technical preview)", "Songti SC", "STSong", "Noto Serif SC", "Hiragino Mincho ProN", Georgia, serif;
+      --font-italic-en: Georgia, "Baskerville", "Times New Roman", serif;
+      --font-diagram: "Chalkboard SE", "PingFang SC", "Hiragino Maru Gothic ProN", "Hiragino Sans GB", -apple-system, sans-serif;
+      --font-mono: "SF Mono", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+      --font-ui: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* 1. Paper: 古籍朱砂 */
+      --outer-bg: #EAE6DC;
+      --paper: #F5F2E9;
+      --paper-elevated: #ECE8DC;
+      --stage-bg: #EFECE2;
+      --stage-border: rgba(30, 29, 27, 0.1);
+      --stage-pattern: none;
+      --stage-radius: 10px;
+      --stage-pad-v: 12px;
+      --stage-pad-h: 12px;
+      --ink: #1E1D1B;
+      --ink-soft: #3B3935;
+      --muted: #78736A;
+      --accent: #C93B2B;
+      --accent-soft: rgba(201, 59, 43, 0.1);
+      --accent-line: rgba(201, 59, 43, 0.55);
+      --hl-bg: rgba(201, 59, 43, 0.08);
+      --divider: #E1DCD0;
+      --badge-bg: #1E1D1B;
+      --badge-fg: #F5F2E9;
+      --svg-ink: #1E1D1B;
+      --svg-accent: #C93B2B;
+      --svg-muted: #5E5A52;
+      --svg-bg: #EFECE2;
+      --toolbar-bg: rgba(30, 29, 27, 0.92);
+      --toolbar-fg: #F5F2E9;
+      --opt-ok-bg: #E4F2E7;
+      --opt-ok-border: #2E7D47;
+      --opt-ok-fg: #1F5B32;
+      --opt-err-bg: #FBE9E7;
+    }
+
+    /* 2. Risograph: 克莱因蓝 × 柿红 */
+    html[data-theme="risograph"] {
+      --outer-bg: #E3E7F0;
+      --paper: #FAF8F3;
+      --paper-elevated: #F0F3FA;
+      --stage-bg: #EEF3FC;
+      --stage-border: rgba(24, 52, 108, 0.13);
+      --stage-pattern: radial-gradient(rgba(24, 52, 108, 0.11) 0.85px, transparent 0.85px);
+      --stage-radius: 12px;
+      --stage-pad-v: 12px;
+      --stage-pad-h: 12px;
+      --ink: #172B57;
+      --ink-soft: #2B4275;
+      --muted: #657699;
+      --accent: #E84A27;
+      --accent-soft: rgba(232, 74, 39, 0.1);
+      --accent-line: rgba(232, 74, 39, 0.72);
+      --hl-bg: rgba(255, 224, 198, 0.45);
+      --divider: #DCE2EE;
+      --badge-bg: #172B57;
+      --badge-fg: #FAF8F3;
+      --svg-ink: #172B57;
+      --svg-accent: #E84A27;
+      --svg-muted: #5A6D94;
+      --svg-bg: #EEF3FC;
+      --toolbar-bg: rgba(23, 43, 87, 0.94);
+      --toolbar-fg: #FAF8F3;
+    }
+
+    /* 3. Matcha: 青苔抹茶 × 琥珀陶 */
+    html[data-theme="matcha"] {
+      --outer-bg: #E2E7DC;
+      --paper: #F5F7F1;
+      --paper-elevated: #EAF0E3;
+      --stage-bg: #E9F0E2;
+      --stage-border: rgba(31, 58, 45, 0.12);
+      --stage-pattern: none;
+      --stage-radius: 12px;
+      --stage-pad-v: 12px;
+      --stage-pad-h: 12px;
+      --ink: #1F3A2D;
+      --ink-soft: #315142;
+      --muted: #647B6F;
+      --accent: #D45D2A;
+      --accent-soft: rgba(212, 93, 42, 0.11);
+      --accent-line: rgba(212, 93, 42, 0.68);
+      --hl-bg: rgba(218, 232, 196, 0.55);
+      --divider: #DCE4D5;
+      --badge-bg: #264A39;
+      --badge-fg: #F5F7F1;
+      --svg-ink: #1F3A2D;
+      --svg-accent: #D45D2A;
+      --svg-muted: #5C7468;
+      --svg-bg: #E9F0E2;
+      --toolbar-bg: rgba(31, 58, 45, 0.94);
+      --toolbar-fg: #F5F7F1;
+    }
+
+    /* 4. Apricot: 奶油杏桃 × 覆盆子 */
+    html[data-theme="apricot"] {
+      --outer-bg: #F2E5D8;
+      --paper: #FFF9F2;
+      --paper-elevated: #FBF0E4;
+      --stage-bg: #FDEFE2;
+      --stage-border: rgba(217, 59, 88, 0.14);
+      --stage-pattern: none;
+      --stage-radius: 14px;
+      --stage-pad-v: 12px;
+      --stage-pad-h: 12px;
+      --ink: #34231E;
+      --ink-soft: #533B34;
+      --muted: #8E7268;
+      --accent: #D93B58;
+      --accent-soft: rgba(217, 59, 88, 0.1);
+      --accent-line: rgba(217, 59, 88, 0.65);
+      --hl-bg: rgba(255, 214, 206, 0.48);
+      --divider: #F0DFCF;
+      --badge-bg: #D93B58;
+      --badge-fg: #FFF9F2;
+      --svg-ink: #34231E;
+      --svg-accent: #D93B58;
+      --svg-muted: #876A60;
+      --svg-bg: #FDEFE2;
+      --toolbar-bg: rgba(52, 35, 30, 0.93);
+      --toolbar-fg: #FFF9F2;
+    }
+
+    /* 5. Blueprint: 建筑蓝图 × 暖金 */
+    html[data-theme="blueprint"] {
+      --outer-bg: #0C1726;
+      --paper: #13233B;
+      --paper-elevated: #182C4A;
+      --stage-bg: #172B47;
+      --stage-border: rgba(147, 197, 253, 0.22);
+      --stage-pattern:
+        linear-gradient(rgba(147, 197, 253, 0.065) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(147, 197, 253, 0.065) 1px, transparent 1px);
+      --stage-radius: 12px;
+      --stage-pad-v: 12px;
+      --stage-pad-h: 12px;
+      --ink: #EFF5FC;
+      --ink-soft: #CBD9EC;
+      --muted: #8DA6C7;
+      --accent: #FF9442;
+      --accent-soft: rgba(255, 148, 66, 0.14);
+      --accent-line: rgba(255, 148, 66, 0.78);
+      --hl-bg: rgba(255, 148, 66, 0.14);
+      --divider: rgba(147, 197, 253, 0.16);
+      --badge-bg: #FF9442;
+      --badge-fg: #13233B;
+      --svg-ink: #EFF5FC;
+      --svg-accent: #FF9442;
+      --svg-muted: #8BA6C9;
+      --svg-bg: #172B47;
+      --toolbar-bg: rgba(9, 18, 32, 0.94);
+      --toolbar-fg: #EFF5FC;
+      --opt-ok-bg: rgba(46, 160, 96, 0.22);
+      --opt-ok-border: #4ADE80;
+      --opt-ok-fg: #BBF7D0;
+      --opt-err-bg: rgba(255, 107, 87, 0.22);
+    }
+
+    /* 6. Obsidian: 深夜炭黑 × 珊瑚红 */
+    html[data-theme="obsidian"] {
+      --outer-bg: #0D0D0F;
+      --paper: #17171A;
+      --paper-elevated: #202025;
+      --stage-bg: #1F1F24;
+      --stage-border: rgba(255, 255, 255, 0.09);
+      --stage-pattern: none;
+      --stage-radius: 12px;
+      --stage-pad-v: 12px;
+      --stage-pad-h: 12px;
+      --ink: #F2EFE9;
+      --ink-soft: #D6D1C8;
+      --muted: #918C83;
+      --accent: #FF6B57;
+      --accent-soft: rgba(255, 107, 87, 0.14);
+      --accent-line: rgba(255, 107, 87, 0.78);
+      --hl-bg: rgba(255, 107, 87, 0.14);
+      --divider: rgba(255, 255, 255, 0.1);
+      --badge-bg: #FF6B57;
+      --badge-fg: #17171A;
+      --svg-ink: #F2EFE9;
+      --svg-accent: #FF6B57;
+      --svg-muted: #98938A;
+      --svg-bg: #1F1F24;
+      --toolbar-bg: rgba(34, 34, 39, 0.95);
+      --toolbar-fg: #F2EFE9;
+      --opt-ok-bg: rgba(46, 160, 96, 0.22);
+      --opt-ok-border: #4ADE80;
+      --opt-ok-fg: #BBF7D0;
+      --opt-err-bg: rgba(255, 107, 87, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background: var(--outer-bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    body.export-mode,
+    body.export-motion {
+      background: var(--paper);
+    }
+
+    .page-wrap {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 16px 88px;
+    }
+
+    body.export-mode .page-wrap,
+    body.export-motion .page-wrap {
+      min-height: auto;
+      padding: 0;
+      display: block;
+    }
+
+    .card {
+      width: 440px;
+      max-width: 100%;
+      background: var(--paper);
+      padding: 26px 30px 22px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.14);
+      border-radius: 4px;
+      position: relative;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    body.export-mode .card,
+    body.export-motion .card {
+      width: 440px;
+      box-shadow: none;
+      border-radius: 0;
+    }
+
+    /* 0. Editorial Eyebrow */
+    .card-eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--divider);
+      font-family: var(--font-ui);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .eyebrow-cat {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-transform: uppercase;
+    }
+
+    .eyebrow-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .eyebrow-pos {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      opacity: 0.9;
+    }
+
+    /* 1. Specimen Headword Block */
+    .headword-block {
+      margin-bottom: 16px;
+    }
+
+    .headword-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .headword-main {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .word-title {
+      font-family: var(--font-display);
+      font-size: 44px;
+      font-weight: 500;
+      line-height: 1.04;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .ipa {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+    }
+
+    .speak-btn {
+      background: transparent;
+      border: 1px solid var(--divider);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: var(--font-ui);
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      flex-shrink: 0;
+    }
+
+    .speak-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .gloss-line {
+      font-family: var(--font-serif-zh);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+      margin-bottom: 12px;
+    }
+
+    .core-thesis {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 7px 11px;
+      border-left: 2.5px solid var(--accent);
+      background: var(--paper-elevated);
+      border-radius: 0 6px 6px 0;
+      font-family: var(--font-serif-zh);
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+    }
+
+    .thesis-tag {
+      font-family: var(--font-ui);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      flex-shrink: 0;
+    }
+
+    /* 2. Animated Image Schema Stage (also captured standalone for --gif-scope diagram) */
+    .diagram-block {
+      background: var(--paper);
+      padding: 10px 6px 6px;
+      margin: -6px -6px 18px;
+    }
+
+    .diagram-stage {
+      background-color: var(--stage-bg);
+      background-image: var(--stage-pattern);
+      background-size: 16px 16px;
+      border: 1px solid var(--stage-border);
+      border-radius: var(--stage-radius);
+      padding: var(--stage-pad-v) var(--stage-pad-h) 10px;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .stage-plate-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      padding: 0 2px;
+    }
+
+    .plate-code {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      opacity: 0.9;
+    }
+
+    .diagram-title {
+      font-family: var(--font-diagram);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      letter-spacing: 0.02em;
+    }
+
+    .diagram-canvas {
+      width: 102%;
+      margin-left: -1%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .diagram-canvas svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .diagram-canvas svg .svg-label {
+      font-family: var(--font-diagram);
+      fill: var(--svg-ink);
+    }
+
+    .diagram-canvas svg .svg-accent {
+      font-family: var(--font-diagram);
+      fill: var(--svg-accent);
+      font-weight: 500;
+    }
+
+    .diagram-canvas svg .svg-note {
+      font-family: var(--font-diagram);
+      fill: var(--svg-muted);
+    }
+
+    .scene-caption {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--divider);
+      font-family: var(--font-serif-zh);
+      font-size: 13.8px;
+      line-height: 1.72;
+      color: var(--ink-soft);
+      text-align: justify;
+      text-justify: inter-ideograph;
+    }
+
+    .scene-caption em {
+      font-family: var(--font-italic-en);
+      font-style: italic;
+      color: var(--ink);
+      padding: 0 1px;
+    }
+
+    /* =====================================================================
+       Semantic SVG Micro-Motion Library (synced to --cycle for seamless loop)
+       ===================================================================== */
+    .anim-draw {
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+      animation: wic-draw var(--cycle) cubic-bezier(0.42, 0, 0.2, 1) infinite;
+    }
+
+    .anim-draw-1 {
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+      animation: wic-draw-1 var(--cycle) cubic-bezier(0.35, 0, 0.25, 1) infinite;
+    }
+
+    .anim-draw-3 {
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+      animation: wic-draw-3 var(--cycle) cubic-bezier(0.25, 0, 0.2, 1) infinite;
+    }
+
+    .anim-mid-pass {
+      animation: wic-mid-pass var(--cycle) linear infinite;
+    }
+
+    .anim-tip {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: wic-tip var(--cycle) ease-out infinite;
+    }
+
+    .anim-tip-late {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: wic-tip-late var(--cycle) ease-out infinite;
+    }
+
+    .anim-dash-flow {
+      animation: wic-dash-flow var(--cycle) linear infinite;
+    }
+
+    .anim-dash-flow-slow {
+      animation: wic-dash-flow-slow var(--cycle) linear infinite;
+    }
+
+    .anim-grip-left {
+      animation: wic-grip-left var(--cycle) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    .anim-grip-right {
+      animation: wic-grip-right var(--cycle) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    .anim-tug-down {
+      animation: wic-tug-down var(--cycle) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    .anim-spring-rod {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: wic-spring-rod var(--cycle) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    .anim-bend-ghost {
+      animation: wic-bend-ghost var(--cycle) ease-in-out infinite;
+    }
+
+    .anim-press-down {
+      animation: wic-press-down var(--cycle) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    .anim-spring-arc {
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+      animation: wic-spring-arc var(--cycle) ease-out infinite;
+    }
+
+    .anim-thud {
+      animation: wic-thud var(--cycle) ease-in-out infinite;
+    }
+
+    .anim-lock {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: wic-lock var(--cycle) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    .anim-materialize {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: wic-materialize var(--cycle) ease-out infinite;
+    }
+
+    .anim-float {
+      animation: wic-float var(--cycle) ease-in-out infinite;
+    }
+
+    .anim-accent-cue {
+      animation: wic-accent-cue var(--cycle) ease-in-out infinite;
+    }
+
+    @keyframes wic-draw {
+      0%, 6%   { stroke-dashoffset: 100; opacity: 0.25; }
+      10%      { opacity: 1; }
+      50%      { stroke-dashoffset: 0; opacity: 1; }
+      92%      { stroke-dashoffset: 0; opacity: 1; }
+      98%, 100%{ stroke-dashoffset: 0; opacity: 0; }
+    }
+
+    @keyframes wic-draw-1 {
+      0%, 4%   { stroke-dashoffset: 100; opacity: 0; }
+      7%       { opacity: 1; }
+      24%      { stroke-dashoffset: 0; opacity: 1; }
+      92%      { stroke-dashoffset: 0; opacity: 1; }
+      98%, 100%{ stroke-dashoffset: 0; opacity: 0; }
+    }
+
+    @keyframes wic-mid-pass {
+      0%, 20%  { opacity: 0.22; stroke-dashoffset: 0; }
+      28%      { opacity: 1; }
+      50%      { opacity: 1; stroke-dashoffset: -28; }
+      92%      { opacity: 1; stroke-dashoffset: -56; }
+      98%, 100%{ opacity: 0.22; stroke-dashoffset: -56; }
+    }
+
+    @keyframes wic-draw-3 {
+      0%, 44%  { stroke-dashoffset: 100; opacity: 0; }
+      47%      { opacity: 1; }
+      64%      { stroke-dashoffset: 0; opacity: 1; }
+      92%      { stroke-dashoffset: 0; opacity: 1; }
+      98%, 100%{ stroke-dashoffset: 0; opacity: 0; }
+    }
+
+    @keyframes wic-tip {
+      0%, 45%  { opacity: 0; transform: scale(0.65); }
+      53%      { opacity: 1; transform: scale(1.06); }
+      60%, 92% { opacity: 1; transform: scale(1); }
+      98%, 100%{ opacity: 0; transform: scale(0.85); }
+    }
+
+    @keyframes wic-tip-late {
+      0%, 59%  { opacity: 0; transform: scale(0.65); }
+      67%      { opacity: 1; transform: scale(1.08); }
+      73%, 92% { opacity: 1; transform: scale(1); }
+      98%, 100%{ opacity: 0; transform: scale(0.85); }
+    }
+
+    @keyframes wic-dash-flow {
+      0%   { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: -33; }
+    }
+
+    @keyframes wic-dash-flow-slow {
+      0%   { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: -22; }
+    }
+
+    @keyframes wic-grip-left {
+      0%, 10%  { transform: translateX(0); opacity: 0.88; }
+      26%, 40% { transform: translateX(4.5px); opacity: 1; }
+      54%, 88% { transform: translateX(1.5px); opacity: 1; }
+      100%     { transform: translateX(0); opacity: 0.88; }
+    }
+
+    @keyframes wic-grip-right {
+      0%, 10%  { transform: translateX(0); opacity: 0.88; }
+      26%, 40% { transform: translateX(-4.5px); opacity: 1; }
+      54%, 88% { transform: translateX(-1.5px); opacity: 1; }
+      100%     { transform: translateX(0); opacity: 0.88; }
+    }
+
+    @keyframes wic-tug-down {
+      0%, 12%  { transform: translateY(0); }
+      28%      { transform: translateY(5.5px); }
+      44%      { transform: translateY(-1px); }
+      54%, 100%{ transform: translateY(0); }
+    }
+
+    @keyframes wic-spring-rod {
+      0%, 8%   { transform: rotate(0deg); }
+      28%, 38% { transform: rotate(31deg); }
+      49%      { transform: rotate(-10deg); }
+      57%      { transform: rotate(4.5deg); }
+      64%      { transform: rotate(-1.5deg); }
+      70%, 100%{ transform: rotate(0deg); }
+    }
+
+    @keyframes wic-bend-ghost {
+      0%, 16%  { opacity: 0.25; }
+      32%, 44% { opacity: 0.92; }
+      66%, 100%{ opacity: 0.4; }
+    }
+
+    @keyframes wic-press-down {
+      0%, 6%   { transform: translateY(-7px); opacity: 0.3; }
+      24%, 36% { transform: translateY(5px); opacity: 1; }
+      48%, 100%{ transform: translateY(-7px); opacity: 0.3; }
+    }
+
+    @keyframes wic-spring-arc {
+      0%, 36%  { stroke-dashoffset: 100; opacity: 0; }
+      42%      { opacity: 1; }
+      58%      { stroke-dashoffset: 0; opacity: 1; }
+      92%      { stroke-dashoffset: 0; opacity: 1; }
+      98%, 100%{ stroke-dashoffset: 0; opacity: 0; }
+    }
+
+    @keyframes wic-thud {
+      0%, 18%  { transform: translateY(0); }
+      27%      { transform: translateY(3px); }
+      36%, 100%{ transform: translateY(0); }
+    }
+
+    @keyframes wic-lock {
+      0%, 42%  { opacity: 0.16; transform: scale(1.28); }
+      56%      { opacity: 1; transform: scale(0.96); }
+      64%, 92% { opacity: 1; transform: scale(1); }
+      98%, 100%{ opacity: 0.16; transform: scale(1.1); }
+    }
+
+    @keyframes wic-materialize {
+      0%, 38%  { opacity: 0.22; transform: scale(0.86); }
+      56%, 92% { opacity: 1; transform: scale(1); }
+      98%, 100%{ opacity: 0.22; transform: scale(0.9); }
+    }
+
+    @keyframes wic-float {
+      0%, 100% { transform: translate(0, 0); }
+      50%      { transform: translate(4px, -3.5px); }
+    }
+
+    @keyframes wic-accent-cue {
+      0%, 24%  { opacity: 0.78; }
+      48%, 92% { opacity: 1; }
+      100%     { opacity: 0.78; }
+    }
+
+    .card.motion-paused svg *,
+    .card.motion-paused svg {
+      animation-play-state: paused !important;
+    }
+
+    body.export-mode svg *,
+    body.export-mode svg {
+      animation: none !important;
+      opacity: 1 !important;
+      stroke-dashoffset: 0 !important;
+      transform: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body:not(.export-motion) svg *,
+      body:not(.export-motion) svg {
+        animation: none !important;
+        opacity: 1 !important;
+        stroke-dashoffset: 0 !important;
+        transform: none !important;
+      }
+    }
+
+    /* Recall Blur Mode */
+    .study-body,
+    .headword-block {
+      transition: filter 0.25s ease, opacity 0.25s ease;
+    }
+
+    .card.recall-blur .study-body,
+    .card.recall-blur .headword-block {
+      filter: blur(7px);
+      opacity: 0.25;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    .recall-banner {
+      display: none;
+      text-align: center;
+      font-family: var(--font-ui);
+      font-size: 12px;
+      color: var(--accent);
+      background: var(--hl-bg);
+      border: 1px dashed var(--accent-line);
+      border-radius: 6px;
+      padding: 6px 10px;
+      margin-bottom: 14px;
+    }
+
+    .card.recall-blur .recall-banner {
+      display: block;
+    }
+
+    /* Shared Section Chrome */
+    .section {
+      margin-bottom: 18px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .section-label {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-num {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--accent);
+      opacity: 0.9;
+      letter-spacing: 0.04em;
+    }
+
+    .section-sub {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .hl {
+      background: var(--hl-bg);
+      border-bottom: 1.4px solid var(--accent-line);
+      padding: 0 2px 1px;
+      border-radius: 2px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    /* 3. Etymology Lineage Strip */
+    .etym-card {
+      background: var(--paper-elevated);
+      border: 1px solid var(--divider);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: var(--font-serif-zh);
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+
+    .etym-lineage em,
+    .etym-cognates em {
+      font-family: var(--font-italic-en);
+      font-style: italic;
+      padding: 0 1px;
+    }
+
+    .etym-cognates {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--divider);
+      font-size: 12.2px;
+      color: var(--muted);
+    }
+
+    /* 4. Polysemy Sense Ladder (一境生义) */
+    .sense-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .sense-item {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      align-items: baseline;
+      gap: 9px;
+      font-family: var(--font-serif-zh);
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .sense-domain {
+      font-family: var(--font-ui);
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 4px;
+      padding: 1.5px 0;
+      text-align: center;
+      letter-spacing: 0.04em;
+    }
+
+    .sense-body {
+      min-width: 0;
+    }
+
+    .sense-expr {
+      font-family: var(--font-italic-en);
+      font-style: italic;
+      font-size: 14.3px;
+      color: var(--ink);
+      margin-right: 4px;
+    }
+
+    .sense-sep {
+      color: var(--muted);
+      margin-right: 4px;
+      font-size: 12px;
+    }
+
+    .sense-note {
+      color: var(--ink-soft);
+      font-size: 13.5px;
+    }
+
+    /* 5. Side-by-Side Contrast Box (边界对照) */
+    .contrast-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .contrast-box {
+      background: var(--paper-elevated);
+      border: 1px solid var(--divider);
+      border-radius: 8px;
+      padding: 10px 11px;
+    }
+
+    .contrast-box.is-target {
+      border-color: var(--accent-line);
+    }
+
+    .contrast-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    .contrast-word {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .contrast-box.is-target .contrast-word {
+      color: var(--accent);
+    }
+
+    .contrast-tag {
+      font-family: var(--font-ui);
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .contrast-desc {
+      font-family: var(--font-serif-zh);
+      font-size: 12.6px;
+      line-height: 1.62;
+      color: var(--ink-soft);
+    }
+
+    .contrast-desc em {
+      font-family: var(--font-italic-en);
+      font-style: italic;
+      color: var(--ink);
+      padding: 0 1px;
+    }
+
+    .pitfall-strip {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      background: var(--hl-bg);
+      font-family: var(--font-serif-zh);
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+    }
+
+    .pitfall-strip strong {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-right: 4px;
+    }
+
+    .pitfall-strip em {
+      font-family: var(--font-italic-en);
+      font-style: italic;
+      color: var(--ink);
+      padding: 0 1px;
+    }
+
+    /* Legacy Prose Fallback (backward compatibility for older JSON cards) */
+    .prose {
+      font-family: var(--font-serif-zh);
+      font-size: 14.5px;
+      line-height: 1.82;
+      color: var(--ink);
+      text-align: justify;
+      text-justify: inter-ideograph;
+    }
+
+    .prose p + p {
+      margin-top: 12px;
+    }
+
+    .prose em {
+      font-family: var(--font-italic-en);
+      font-style: italic;
+      font-size: 14.8px;
+      padding: 0 1px;
+    }
+
+    /* 6. Contextual Practice (语境落子) */
+    .blanks-list {
+      list-style: none;
+      font-family: var(--font-serif-zh);
+      font-size: 14px;
+      line-height: 1.9;
+      color: var(--ink);
+    }
+
+    .blanks-list li {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .blank-text {
+      flex: 1;
+    }
+
+    .blank-scene {
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-right: 4px;
+    }
+
+    .blank-sentence {
+      font-family: var(--font-italic-en);
+      font-style: italic;
+      font-size: 14.4px;
+      color: var(--ink);
+    }
+
+    .blank-slot {
+      display: inline-block;
+      min-width: 32px;
+      line-height: 1.05;
+      vertical-align: baseline;
+      border-bottom: 1.2px solid var(--accent-line);
+      text-align: center;
+      font-style: normal;
+      color: var(--accent);
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      padding: 0 3px;
+      margin: 0 2px;
+      cursor: pointer;
+    }
+
+    .mini-speak {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 12px;
+      opacity: 0.55;
+      padding: 2px 4px;
+      transition: opacity 0.15s ease, color 0.15s ease;
+    }
+
+    .mini-speak:hover {
+      opacity: 1;
+      color: var(--accent);
+    }
+
+    .blank-hint {
+      margin-top: 5px;
+      font-family: var(--font-ui);
+      font-size: 11px;
+      color: var(--muted);
+      opacity: 0.85;
+      letter-spacing: 0.02em;
+    }
+
+    /* 7. Closing Couplet (留白一句) */
+    .closing-box {
+      padding: 11px 13px;
+      border-left: 2px solid var(--accent);
+      background: var(--paper-elevated);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .oneliner-en {
+      font-family: var(--font-display);
+      font-size: 14.8px;
+      line-height: 1.56;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+
+    .oneliner-zh {
+      font-family: var(--font-serif-zh);
+      font-size: 14.2px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+    }
+
+    /* Interactive Contrast Quiz (HTML-only) */
+    .quiz-panel {
+      display: none;
+      margin-top: 18px;
+      padding: 15px;
+      background: var(--paper-elevated);
+      border: 1px solid var(--divider);
+      border-radius: 8px;
+      font-family: var(--font-ui);
+    }
+
+    .quiz-panel.open {
+      display: block;
+    }
+
+    .quiz-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 11px;
+      letter-spacing: 0.04em;
+    }
+
+    .quiz-item + .quiz-item {
+      margin-top: 13px;
+      padding-top: 11px;
+      border-top: 1px solid var(--divider);
+    }
+
+    .quiz-q {
+      font-family: var(--font-italic-en);
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .quiz-options {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .quiz-opt {
+      background: var(--paper);
+      border: 1px solid var(--divider);
+      color: var(--ink);
+      padding: 4px 12px;
+      border-radius: 4px;
+      font-family: var(--font-display);
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .quiz-opt:hover {
+      border-color: var(--accent);
+    }
+
+    .quiz-opt.correct {
+      background: var(--opt-ok-bg);
+      border-color: var(--opt-ok-border);
+      color: var(--opt-ok-fg);
+    }
+
+    .quiz-opt.wrong {
+      background: var(--opt-err-bg);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .quiz-feedback {
+      margin-top: 7px;
+      font-size: 12.2px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+      display: none;
+    }
+
+    .quiz-feedback.show {
+      display: block;
+    }
+
+    /* 8. Footer */
+    .card-footer {
+      margin-top: 22px;
+      padding-top: 12px;
+      border-top: 1px solid var(--divider);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-serif-zh);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer-author {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--ink-soft);
+      letter-spacing: 0.04em;
+    }
+
+    .author-badge {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--badge-bg);
+      color: var(--badge-fg);
+      font-family: var(--font-ui);
+      font-size: 10px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0;
+    }
+
+    .footer-source {
+      color: var(--muted);
+      opacity: 0.85;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+    }
+
+    /* Floating Interactive Toolbar (Hidden in PNG/GIF/MP4 export / print) */
+    .study-toolbar {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      background: var(--toolbar-bg);
+      backdrop-filter: blur(10px);
+      padding: 7px 10px;
+      border-radius: 999px;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.22);
+      z-index: 99;
+      max-width: 96vw;
+      overflow-x: auto;
+    }
+
+    .tool-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: var(--toolbar-fg);
+      font-family: var(--font-ui);
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .tool-btn:hover,
+    .tool-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFF;
+    }
+
+    body.export-mode .study-toolbar,
+    body.export-mode .speak-btn,
+    body.export-mode .mini-speak,
+    body.export-mode .quiz-panel,
+    body.export-mode .recall-banner,
+    body.export-motion .study-toolbar,
+    body.export-motion .speak-btn,
+    body.export-motion .mini-speak,
+    body.export-motion .quiz-panel,
+    body.export-motion .recall-banner {
+      display: none !important;
+    }
+
+    @media print {
+      body { background: var(--paper); }
+      .page-wrap { padding: 0; }
+      .card { box-shadow: none; }
+      .study-toolbar, .speak-btn, .mini-speak, .quiz-panel, .recall-banner {
+        display: none !important;
+      }
+      svg *, svg {
+        animation: none !important;
+        opacity: 1 !important;
+        stroke-dashoffset: 0 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="{{BODY_CLASS}}">
+  <div class="page-wrap">
+    <article class="card" id="wordCard">
+      <!-- 0. Editorial Eyebrow -->
+      <div class="card-eyebrow">
+        <span class="eyebrow-cat"><span class="eyebrow-dot"></span><span>{{CATEGORY_TAG}}</span></span>
+        <span class="eyebrow-pos">{{POS_TAGS}}</span>
+      </div>
+
+      <!-- 1. Headword + Core Image Thesis -->
+      <header class="headword-block" onclick="revealIfBlurred()">
+        <div class="headword-row">
+          <div class="headword-main">
+            <h1 class="word-title">{{WORD}}</h1>
+            <span class="ipa">{{IPA}}</span>
+          </div>
+          <button class="speak-btn" type="button" onclick="event.stopPropagation(); speakText('{{WORD_JS}}')">🔊 读词</button>
+        </div>
+        <div class="gloss-line">{{GLOSS}}</div>
+        <div class="core-thesis">
+          <span class="thesis-tag">境核</span>
+          <span>{{CORE_IMAGE}}</span>
+        </div>
+      </header>
+
+      <!-- 2. Minimalist Animated Image Schema Plate -->
+      <section class="diagram-block" id="diagramBlock" aria-label="意象图解">
+        <div class="diagram-stage">
+          <div class="stage-plate-bar">
+            <span class="plate-code">FIG · SCHEMA</span>
+            <span class="diagram-title">{{DIAGRAM_TITLE}}</span>
+          </div>
+          <div class="diagram-canvas" id="diagramCanvas">
+            {{SVG_CONTENT}}
+          </div>
+          {{SCENE_CAPTION_HTML}}
+        </div>
+      </section>
+
+      <div class="recall-banner" id="recallBanner">看图反推模式：根据意象图说出单词与引申用法，点击下方展开答案</div>
+
+      <div class="study-body" onclick="revealIfBlurred()">
+        <!-- 3-5. Structured Core Sections (Etymology + Sense Ladder + Contrast Box, or legacy fallback) -->
+        {{BODY_SECTIONS_HTML}}
+
+        <!-- 6. Contextual Practice -->
+        <section class="section">
+          <div class="section-head">
+            <div class="section-label"><span class="section-num">{{PRACTICE_NUM}}</span>语境落子</div>
+            {{PRACTICE_CHOICES_HTML}}
+          </div>
+          <ul class="blanks-list">
+            {{FILL_BLANKS_HTML}}
+          </ul>
+          <div class="blank-hint">{{BLANK_HINT}}</div>
+        </section>
+
+        <!-- 7. Bilingual Closing Couplet -->
+        <section class="section" style="margin-bottom: 0;">
+          <div class="closing-box">
+            <div class="oneliner-en">{{ONE_LINER_EN}}</div>
+            <div class="oneliner-zh">{{ONE_LINER_ZH}}</div>
+          </div>
+        </section>
+
+        <!-- Optional Interactive Contrast Quiz (HTML-only) -->
+        {{QUIZ_HTML}}
+      </div>
+
+      <!-- 8. Footer -->
+      <footer class="card-footer">
+        <div class="footer-author">
+          {{AUTHOR_HTML}}
+        </div>
+        <div class="footer-source">{{SOURCE_TEXT}}</div>
+      </footer>
+    </article>
+  </div>
+
+  <!-- Browser-only Study Toolbar -->
+  <nav class="study-toolbar" aria-label="学习工具栏">
+    <button class="tool-btn" type="button" onclick="speakAll()">🔊 朗读</button>
+    <button class="tool-btn" id="btnTheme" type="button" onclick="cycleTheme()">🎨 主题</button>
+    <button class="tool-btn" id="btnMotion" type="button" onclick="toggleMotion()">⏸ 暂停</button>
+    <button class="tool-btn" type="button" onclick="replayMotion()">↻ 重播</button>
+    <button class="tool-btn" id="btnRecall" type="button" onclick="toggleRecall()">👁 反推</button>
+    {{QUIZ_BTN_HTML}}
+  </nav>
+
+  <script>
+    const WORD_TEXT = "{{WORD_JS}}";
+    const ONELINER_EN = "{{ONE_LINER_EN_JS}}";
+    const AUDIO_LANG = "{{AUDIO_LANG}}";
+    const EMBEDDED_AUDIO = {{EMBEDDED_AUDIO_JSON}};
+    const THEMES = [
+      { id: "paper", label: "古籍朱砂" },
+      { id: "risograph", label: "孔版蓝橘" },
+      { id: "matcha", label: "青苔抹茶" },
+      { id: "apricot", label: "奶油杏桃" },
+      { id: "blueprint", label: "建筑蓝图" },
+      { id: "obsidian", label: "深夜珊瑚" }
+    ];
+
+    function updateThemeBtn() {
+      const cur = document.documentElement.getAttribute("data-theme") || "paper";
+      const found = THEMES.find(t => t.id === cur) || THEMES[0];
+      const btn = document.getElementById("btnTheme");
+      if (btn) btn.textContent = "🎨 " + found.label;
+    }
+
+    function cycleTheme() {
+      const cur = document.documentElement.getAttribute("data-theme") || "paper";
+      const idx = THEMES.findIndex(t => t.id === cur);
+      const next = THEMES[(idx + 1) % THEMES.length];
+      document.documentElement.setAttribute("data-theme", next.id);
+      updateThemeBtn();
+    }
+
+    updateThemeBtn();
+
+    let activeAudio = null;
+    let activeSpeakSeq = 0;
+
+    const BAD_VOICES_RE = /\b(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Eddy|Flo|Fred|Good News|Grandma|Grandpa|Jester|Junior|Kathy|Organ|Ralph|Reed|Rocko|Sandy|Shelley|Superstar|Trinoids|Whisper|Wobble|Zarvox)\b/i;
+
+    function stopAudio() {
+      activeSpeakSeq += 1;
+      if (activeAudio) {
+        try {
+          activeAudio.pause();
+          activeAudio.src = "";
+        } catch (_) {}
+        activeAudio = null;
+      }
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+      }
+    }
+
+    function playAudioUrl(url, seq, timeoutMs) {
+      return new Promise((resolve, reject) => {
+        if (seq !== activeSpeakSeq) return reject(new Error("cancelled"));
+        const audio = new Audio();
+        audio.preload = "auto";
+        activeAudio = audio;
+        let settled = false;
+        const timer = setTimeout(() => {
+          if (!settled) {
+            settled = true;
+            try { audio.pause(); } catch (_) {}
+            reject(new Error("timeout"));
+          }
+        }, timeoutMs || 3000);
+
+        const finish = (ok, err) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          if (activeAudio === audio) activeAudio = null;
+          ok ? resolve() : reject(err || new Error("audio-error"));
+        };
+
+        audio.onplaying = () => clearTimeout(timer);
+        audio.onended = () => finish(true);
+        audio.onerror = () => finish(false, new Error("load-error"));
+        audio.src = url;
+        const p = audio.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(err => finish(false, err));
+        }
+      });
+    }
+
+    function pickBestVoice(langPrefix) {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const english = voices.filter(v => /^en[-_]/i.test(v.lang || "") && !BAD_VOICES_RE.test(v.name || ""));
+      if (!english.length) return null;
+      const wantUk = /^en[-_]GB/i.test(langPrefix || "");
+      const score = (v) => {
+        const n = v.name || "";
+        const l = v.lang || "";
+        let s = 0;
+        if (/Natural|Online/i.test(n)) s += 100;
+        if (/Google (US|UK) English/i.test(n)) s += 85;
+        if (/Premium|Enhanced|Siri/i.test(n)) s += 70;
+        if (/Jenny|Aria|Guy|Sonia|Ryan|Ava|Zoe|Samantha|Daniel|Karen/i.test(n)) s += 40;
+        if (wantUk && /en[-_]GB/i.test(l)) s += 20;
+        if (!wantUk && /en[-_]US/i.test(l)) s += 20;
+        if (v.localService === false) s += 10;
+        return s;
+      };
+      english.sort((a, b) => score(b) - score(a));
+      return english[0];
+    }
+
+    function speakWithWebSpeech(text, seq) {
+      return new Promise((resolve) => {
+        if (seq !== activeSpeakSeq || !("speechSynthesis" in window)) return resolve();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = AUDIO_LANG || "en-US";
+        u.rate = 1.0;
+        const v = pickBestVoice(u.lang);
+        if (v) u.voice = v;
+        u.onend = () => resolve();
+        u.onerror = () => resolve();
+        window.speechSynthesis.speak(u);
+      });
+    }
+
+    async function speakSingle(text, seq) {
+      const clean = (text || "").trim();
+      if (!clean || seq !== activeSpeakSeq) return;
+
+      // Tier 1: Embedded offline MP3 (highest reliability & clarity)
+      const embedded = EMBEDDED_AUDIO[clean] || EMBEDDED_AUDIO[clean.toLowerCase()];
+      if (embedded) {
+        try {
+          await playAudioUrl(embedded, seq, 5000);
+          return;
+        } catch (_) {}
+      }
+
+      // Tier 2: Zero-dependency online dictionary / TTS MP3 fallback
+      if (navigator.onLine !== false) {
+        const isSingleWord = !/\s/.test(clean.replace(/[.!?,;]+$/, ""));
+        const wantUk = /^en[-_]GB/i.test(AUDIO_LANG || "");
+        const encoded = encodeURIComponent(clean);
+        const urls = [];
+        if (isSingleWord) {
+          const bare = encodeURIComponent(clean.replace(/[.!?,;]+$/, ""));
+          urls.push(`https://dict.youdao.com/dictvoice?audio=${bare}&type=${wantUk ? 1 : 2}`);
+        }
+        urls.push(`https://translate.googleapis.com/translate_tts?client=gtx&ie=UTF-8&tl=${wantUk ? "en-GB" : "en-US"}&q=${encoded}`);
+        urls.push(`https://fanyi.baidu.com/gettts?lan=${wantUk ? "uk" : "en"}&text=${encoded}&spd=3&source=web`);
+        for (const u of urls) {
+          if (seq !== activeSpeakSeq) return;
+          try {
+            await playAudioUrl(u, seq, 2800);
+            return;
+          } catch (_) {}
+        }
+      }
+
+      // Tier 3: Filtered high-clarity Web Speech API fallback (offline)
+      await speakWithWebSpeech(clean, seq);
+    }
+
+    function speakText(text) {
+      stopAudio();
+      const seq = activeSpeakSeq;
+      speakSingle(text, seq);
+    }
+
+    async function speakAll() {
+      stopAudio();
+      const seq = activeSpeakSeq;
+      await speakSingle(WORD_TEXT, seq);
+      if (seq !== activeSpeakSeq) return;
+      await new Promise(r => setTimeout(r, 320));
+      if (seq !== activeSpeakSeq) return;
+      await speakSingle(ONELINER_EN, seq);
+    }
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.getVoices();
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    function toggleMotion() {
+      const card = document.getElementById("wordCard");
+      const btn = document.getElementById("btnMotion");
+      const paused = card.classList.toggle("motion-paused");
+      btn.classList.toggle("active", paused);
+      btn.textContent = paused ? "▶ 播放" : "⏸ 暂停";
+    }
+
+    function replayMotion() {
+      const card = document.getElementById("wordCard");
+      const btn = document.getElementById("btnMotion");
+      card.classList.remove("motion-paused");
+      btn.classList.remove("active");
+      btn.textContent = "⏸ 暂停";
+      if (document.getAnimations) {
+        document.getAnimations().forEach(anim => {
+          anim.currentTime = 0;
+          anim.play();
+        });
+      }
+    }
+
+    function toggleRecall() {
+      const card = document.getElementById("wordCard");
+      const btn = document.getElementById("btnRecall");
+      const isBlur = card.classList.toggle("recall-blur");
+      btn.classList.toggle("active", isBlur);
+      btn.textContent = isBlur ? "👁 展开" : "👁 反推";
+    }
+
+    function revealIfBlurred() {
+      const card = document.getElementById("wordCard");
+      if (card.classList.contains("recall-blur")) {
+        toggleRecall();
+      }
+    }
+
+    function toggleBlank(el) {
+      if (el.dataset.revealed === "1") {
+        el.textContent = "\u00a0\u00a0\u00a0\u00a0";
+        el.dataset.revealed = "0";
+      } else {
+        el.textContent = el.dataset.answer;
+        el.dataset.revealed = "1";
+      }
+    }
+
+    function toggleQuiz() {
+      const panel = document.getElementById("quizPanel");
+      const btn = document.getElementById("btnQuiz");
+      if (!panel) return;
+      const open = panel.classList.toggle("open");
+      if (btn) btn.classList.toggle("active", open);
+      if (open) panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function checkQuiz(btn, isCorrect) {
+      const item = btn.closest(".quiz-item");
+      item.querySelectorAll(".quiz-opt").forEach(b => {
+        b.classList.remove("correct", "wrong");
+      });
+      btn.classList.add(isCorrect ? "correct" : "wrong");
+      const fb = item.querySelector(".quiz-feedback");
+      if (fb) fb.classList.add("show");
+    }
+  </script>
+</body>
+</html>
